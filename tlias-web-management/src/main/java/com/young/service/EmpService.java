@@ -34,4 +34,9 @@ public interface EmpService {
      * @param emp 新员工信息
      */
     void update(Emp emp);
+
+    /**
+     * 查询所有员工
+     */
+    List<Emp> getAll();
 }

@@ -110,6 +110,7 @@ public class EmpServiceImpl implements EmpService {
 
     /**
      * 更新员工基本信息
+     *
      * @param emp 新员工信息
      */
     @Override
@@ -124,10 +125,18 @@ public class EmpServiceImpl implements EmpService {
         //2.2再添加新的工作经历信息
         Integer empId = emp.getId();
         List<EmpExpr> exprList = emp.getExprList();
-        if (!exprList.isEmpty())
-        {
+        if (!exprList.isEmpty()) {
             exprList.forEach(expr -> expr.setEmpId(empId));
             empExprMapper.insertBatch(exprList);
         }
+        }
+
+    /**
+     * 查询所有员工
+     */
+    @Override
+    public List<Emp> getAll()
+        {
+        return empMapper.getAll();
         }
 }

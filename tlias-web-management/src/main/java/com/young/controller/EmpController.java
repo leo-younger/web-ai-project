@@ -64,4 +64,15 @@ public class EmpController {
             empService.update(emp);
             return Result.success();
         }
+
+    /**
+     * 查询所有员工
+     */
+    @GetMapping("/list")
+    public Result getAll()
+        {
+        log.info("查询所有员工");
+        List<Emp> empList = empService.getAll();
+        return Result.success(empList);
+        }
 }

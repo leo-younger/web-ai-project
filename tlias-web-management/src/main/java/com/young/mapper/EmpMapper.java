@@ -5,6 +5,7 @@ import com.young.pojo.EmpQueryParam;
 import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Options;
+import org.apache.ibatis.annotations.Select;
 
 import java.util.List;
 import java.util.Map;
@@ -61,4 +62,10 @@ public interface EmpMapper {
      * 统计员工性别人数
      */
     List<Map<String, Object>> countEmpGenderData();
+
+    /**
+     * 查询所有员工信息
+     */
+    @Select("select * from emp ")
+    List<Emp> getAll();
 }
