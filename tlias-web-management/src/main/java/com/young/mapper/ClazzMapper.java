@@ -7,6 +7,7 @@ import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 
 import java.util.List;
+import java.util.Map;
 
 @Mapper
 public interface ClazzMapper {
@@ -43,4 +44,9 @@ public interface ClazzMapper {
      */
     @Select("SELECT * FROM clazz")
     List<Clazz> selectAll();
+
+    /**
+     * 统计各个班级的学生人数
+     */
+    List<Map<String, Object>> countStudentCount();
 }

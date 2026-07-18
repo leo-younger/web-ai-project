@@ -45,4 +45,9 @@
             </if>
         </where>
     </select>
+    <select id="countStudentCount" resultType="java.util.Map">
+        select c.name, count(s.id) as student_count
+        from clazz c left join student s on c.id = s.clazz_id
+        group by c.id
+    </select>
 </mapper>

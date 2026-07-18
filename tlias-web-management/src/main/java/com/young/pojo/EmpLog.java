@@ -10,7 +10,13 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @AllArgsConstructor
 public class EmpLog {
-    private Integer id; //ID
-    private LocalDateTime operateTime; //操作时间
-    private String info; //详细信息
+    private Integer id;
+    private Integer operateEmpId;
+    private LocalDateTime operateTime;
+    private String className;
+    private String methodName;
+    private String methodParams;
+    private String returnValue;
+    private Integer costTime;
+    private String operateEmpName;
 }

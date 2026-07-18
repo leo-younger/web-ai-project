@@ -1,5 +1,6 @@
 package com.young.controller;
 
+import com.young.pojo.ClassStudentCount;
 import com.young.pojo.JobOption;
 import com.young.pojo.Result;
 import com.young.service.ReportService;
@@ -40,5 +41,25 @@ public class ReportController {
             log.info("统计员工性别人数");
             List<Map<String,Object>> genderList = reportService.getEmpGenderData();
             return Result.success(genderList);
+        }
+    /**
+     * 统计学员学历
+     */
+    @GetMapping("/studentDegreeData")
+    public Result getStudentDegreeData()
+        {
+        log.info("统计学员学历");
+        List<Map<String,Object>> classList = reportService.getStudentDegreeData();
+        return Result.success(classList);
+        }
+    /**
+     * 班级人数统计
+     */
+    @GetMapping("/studentCountData")
+    public Result getStudentCountData()
+        {
+        log.info("班级人数统计");
+        ClassStudentCount classStudentCount = reportService.getStudentCountData();
+        return Result.success(classStudentCount);
         }
 }

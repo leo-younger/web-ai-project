@@ -79,7 +79,7 @@ public class EmpServiceImpl implements EmpService {
                 empExprMapper.insertBatch(exprList);
             }
         } finally {
-            EmpLog empLog = new EmpLog(null, LocalDateTime.now(), "新增员工：" + emp);
+            EmpLog empLog = new EmpLog(null, emp.getId(), LocalDateTime.now(), "com.young.service.impl.EmpServiceImpl", "save", String.valueOf(emp), null, null, null);
             empLogService.insertLog(empLog);
         }
         }
