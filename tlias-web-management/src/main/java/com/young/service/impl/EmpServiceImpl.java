@@ -2,6 +2,7 @@ package com.young.service.impl;
 
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
+import com.young.JwtUtils;
 import com.young.mapper.EmpExprMapper;
 import com.young.mapper.EmpMapper;
 import com.young.pojo.*;
@@ -14,7 +15,9 @@ import org.springframework.util.CollectionUtils;
 
 import java.time.LocalDateTime;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Service
 public class EmpServiceImpl implements EmpService {
@@ -25,6 +28,8 @@ public class EmpServiceImpl implements EmpService {
     private EmpExprMapper empExprMapper;
     @Autowired
     private EmpLogService empLogService;
+    @Autowired
+    private JwtUtils jwtUtils;
 
     /**
      * 原始分页查询
@@ -138,5 +143,25 @@ public class EmpServiceImpl implements EmpService {
     public List<Emp> getAll()
         {
         return empMapper.getAll();
+        }
+
+    /**
+     * 登录
+     * @param emp 登录参数
+     * @return 登录信息
+     */
+    @Override
+    public LoginInfo login(Emp emp)
+        {
+        Emp emp1 = empMapper.selectByUsernamePassword(emp);
+        if (emp1 != null)
+        {
+            Map<String, Object> map = new HashMap<>();
+            map.put("id", emp1.getId());
+            map.put("username", emp1.getUsername());
+            String token = jwtUtils.generateToken(map);
+            return new LoginInfo(emp1.getId(), emp1.getUsername(), emp1.getName(), token);
+        }
+        return null;
         }
 }

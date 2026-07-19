@@ -2,6 +2,7 @@ package com.young.service;
 
 import com.young.pojo.Emp;
 import com.young.pojo.EmpQueryParam;
+import com.young.pojo.LoginInfo;
 import com.young.pojo.PageResult;
 
 import java.util.List;
@@ -39,4 +40,10 @@ public interface EmpService {
      * 查询所有员工
      */
     List<Emp> getAll();
+
+    /**
+     * 登录
+     * @param emp 员工信息
+     */
+    LoginInfo login(Emp emp);
 }
