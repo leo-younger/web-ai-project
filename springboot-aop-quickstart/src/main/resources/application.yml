@@ -1,0 +1,10 @@
+spring:
+  profiles:
+    active: dev
+  # 下面放原来的公共配置
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+mybatis:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    map-underscore-to-camel-case: true
