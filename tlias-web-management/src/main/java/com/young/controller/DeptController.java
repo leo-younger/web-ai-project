@@ -1,10 +1,10 @@
 package com.young.controller;
 
+import com.young.anno.Log;
 import com.young.pojo.Dept;
 import com.young.pojo.Result;
 import com.young.service.DeptService;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.ibatis.annotations.Delete;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -37,6 +37,7 @@ public class DeptController {
     /**
      * 删除部门 @RequestParam(如果前端传递的请求参数名和服务器端犯法形参名一致可省略注解)
      */
+    @Log
     @DeleteMapping
     public Result delete(@RequestParam("id") Integer id)
         {
@@ -49,6 +50,7 @@ public class DeptController {
     /**
      * 新增部门
      */
+    @Log
     @PostMapping
     public Result add(@RequestBody Dept dept)
         {
@@ -73,6 +75,7 @@ public class DeptController {
     /**
      * 修改部门数据
      */
+    @Log
     @PutMapping
     public Result update(@RequestBody Dept dept)
         {

@@ -1,6 +1,8 @@
 package com.young.interceptor;
 
 import com.young.JwtUtils;
+import com.young.utils.ThreadLocalUtils;
+import io.jsonwebtoken.Claims;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.extern.slf4j.Slf4j;
@@ -10,6 +12,7 @@ import org.springframework.web.servlet.HandlerInterceptor;
 
 /**
  * Token拦截器
+ *
  * @author Young
  */
 @Slf4j
@@ -40,7 +43,9 @@ public class TokenInterceptor implements HandlerInterceptor {
         }
         //解析token
         try {
-            jwtUtils.parseToken(token);
+            Claims claims = jwtUtils.parseToken(token);
+            Integer empId = Integer.valueOf(claims.get("id").toString());
+            ThreadLocalUtils.set(empId);
         } catch (Exception e) {
             log.info("令牌解析异常，响应401");
             response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
@@ -49,5 +54,11 @@ public class TokenInterceptor implements HandlerInterceptor {
         //放行
         log.info("令牌解析成功，放行请求");
         return true;
+        }
+
+    @Override
+    public void afterCompletion(HttpServletRequest request, HttpServletResponse response, Object handler, Exception ex) throws Exception
+        {
+        ThreadLocalUtils.remove();
         }
 }

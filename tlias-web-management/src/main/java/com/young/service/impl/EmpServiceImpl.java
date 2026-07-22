@@ -6,7 +6,6 @@ import com.young.JwtUtils;
 import com.young.mapper.EmpExprMapper;
 import com.young.mapper.EmpMapper;
 import com.young.pojo.*;
-import com.young.service.EmpLogService;
 import com.young.service.EmpService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -26,8 +25,6 @@ public class EmpServiceImpl implements EmpService {
     private EmpMapper empMapper;
     @Autowired
     private EmpExprMapper empExprMapper;
-    @Autowired
-    private EmpLogService empLogService;
     @Autowired
     private JwtUtils jwtUtils;
 
@@ -71,21 +68,16 @@ public class EmpServiceImpl implements EmpService {
     @Override
     public void save(Emp emp)
         {
-        try {
-            //1.保存员工基本信息
-            emp.setCreateTime(LocalDateTime.now());
-            emp.setUpdateTime(LocalDateTime.now());
-            empMapper.insert(emp);
+        //1.保存员工基本信息
+        emp.setCreateTime(LocalDateTime.now());
+        emp.setUpdateTime(LocalDateTime.now());
+        empMapper.insert(emp);
 
-            //2.保存工作经历信息
-            List<EmpExpr> exprList = emp.getExprList();
-            if (!CollectionUtils.isEmpty(exprList)) {
-                exprList.forEach(empExpr -> empExpr.setEmpId(emp.getId()));
-                empExprMapper.insertBatch(exprList);
-            }
-        } finally {
-            EmpLog empLog = new EmpLog(null, emp.getId(), LocalDateTime.now(), "com.young.service.impl.EmpServiceImpl", "save", String.valueOf(emp), null, null, null);
-            empLogService.insertLog(empLog);
+        //2.保存工作经历信息
+        List<EmpExpr> exprList = emp.getExprList();
+        if (!CollectionUtils.isEmpty(exprList)) {
+            exprList.forEach(empExpr -> empExpr.setEmpId(emp.getId()));
+            empExprMapper.insertBatch(exprList);
         }
         }
 

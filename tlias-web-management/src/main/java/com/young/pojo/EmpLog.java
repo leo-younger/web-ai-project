@@ -17,6 +17,6 @@ public class EmpLog {
     private String methodName;
     private String methodParams;
     private String returnValue;
-    private Integer costTime;
+    private Long costTime;
     private String operateEmpName;
 }

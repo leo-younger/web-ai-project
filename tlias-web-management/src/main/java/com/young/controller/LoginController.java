@@ -16,15 +16,17 @@ public class LoginController {
     @Autowired
     private EmpService empService;
 
+    /**
+     * 登录认证
+     */
     @PostMapping("/login")
     public Result login(@RequestBody Emp emp)
         {
         log.info("登录认证：{}", emp);
         LoginInfo loginInfo = empService.login(emp);
-        if (loginInfo != null)
-        {
+        if (loginInfo != null) {
             return Result.success(loginInfo);
         }
         return Result.error("用户名或密码错误");
-    }
+        }
 }

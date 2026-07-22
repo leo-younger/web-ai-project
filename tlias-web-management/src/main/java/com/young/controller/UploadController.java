@@ -1,5 +1,6 @@
 package com.young.controller;
 
+import com.young.anno.Log;
 import com.young.pojo.Result;
 import com.young.utils.AliyunOSSOperator;
 import lombok.extern.slf4j.Slf4j;
@@ -28,6 +29,10 @@ public class UploadController {
     @Autowired
     private AliyunOSSOperator aliyunOSSOperator;
 
+    /**
+     * 文件上传
+     */
+    @Log
     @PostMapping("/upload")
     public Result upload(MultipartFile file) throws Exception
         {

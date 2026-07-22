@@ -1,5 +1,6 @@
 package com.young.controller;
 
+import com.young.anno.Log;
 import com.young.pojo.Emp;
 import com.young.pojo.EmpQueryParam;
 import com.young.pojo.PageResult;
@@ -33,6 +34,7 @@ public class EmpController {
     /**
      * 新增员工
      */
+    @Log
     @PostMapping
     public Result save(@RequestBody Emp emp)
         {
@@ -41,6 +43,10 @@ public class EmpController {
         return Result.success();
         }
 
+    /**
+     * 根据id批量删除员工
+     */
+    @Log
     @DeleteMapping
     public Result delete(@RequestParam List<Integer> ids)
         {
@@ -49,6 +55,9 @@ public class EmpController {
         return Result.success();
         }
 
+    /**
+     * 根据id查询员工的详细信息
+     */
     @GetMapping("/{id}")
     public Result getInfo(@PathVariable Integer id)
         {
@@ -57,6 +66,10 @@ public class EmpController {
             return Result.success(emp);
         }
 
+    /**
+     * 修改员工
+     */
+    @Log
     @PutMapping
     public Result update(@RequestBody Emp emp)
         {

@@ -1,5 +1,6 @@
 package com.young.controller;
 
+import com.young.anno.Log;
 import com.young.pojo.PageResult;
 import com.young.pojo.Result;
 import com.young.pojo.Student;
@@ -30,6 +31,7 @@ public class StudentController {
     /**
      * 根据id批量删除学员
      */
+    @Log
     @DeleteMapping("/{ids}")
     public Result deleteById(@PathVariable List<Integer> ids) {
         log.info("根据id删除学员：{}", ids);
@@ -39,6 +41,7 @@ public class StudentController {
     /**
      * 添加学员
      */
+    @Log
     @PostMapping
     public Result add(@RequestBody Student student) {
         log.info("添加学员：{}", student);
@@ -57,6 +60,7 @@ public class StudentController {
     /**
      * 修改学员
      */
+    @Log
     @PutMapping
     public Result update(@RequestBody Student student) {
         log.info("修改学员：{}", student);
@@ -66,6 +70,7 @@ public class StudentController {
     /**
      * 违纪处理
      */
+    @Log
     @PutMapping("/violation/{id}/{score}")
     public Result violation(@PathVariable Integer id, @PathVariable Integer score) {
         log.info("违纪处理：{}", id);

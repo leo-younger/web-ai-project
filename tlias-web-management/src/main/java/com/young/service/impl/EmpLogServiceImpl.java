@@ -30,10 +30,14 @@ public class EmpLogServiceImpl implements EmpLogService {
         empLogMapper.insert(empLog);
         }
 
+    /**
+     * 分页查询日志
+     */
+
     @Override
     public PageResult<EmpLog> getLogPage(Integer page, Integer pageSize)
         {
-            //设置pageHelper参数
+        //设置pageHelper参数
         PageHelper.startPage(page, pageSize);
         List<EmpLog> empLogs = empLogMapper.getLogPage();
         Page<EmpLog> empLogPage = (Page<EmpLog>) empLogs;

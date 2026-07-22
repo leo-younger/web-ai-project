@@ -1,5 +1,6 @@
 package com.young.controller;
 
+import com.young.anno.Log;
 import com.young.pojo.Clazz;
 import com.young.pojo.ClazzQueryParam;
 import com.young.pojo.PageResult;
@@ -33,6 +34,7 @@ public class ClazzController {
     /**
      * 根据id删除班级
      */
+    @Log
     @DeleteMapping("/{id}")
     public Result deleteById(@PathVariable Integer id)
         {
@@ -41,8 +43,12 @@ public class ClazzController {
         return Result.success();
         }
 
-        @PostMapping
-        public Result add(@RequestBody Clazz clazz)
+    /**
+     * 添加班级
+     */
+    @Log
+    @PostMapping
+    public Result add(@RequestBody Clazz clazz)
         {
         log.info("添加班级：{}", clazz);
         clazzService.add(clazz);
@@ -63,6 +69,7 @@ public class ClazzController {
     /**
      * 修改班级
      */
+    @Log
     @PutMapping
     public Result update(@RequestBody Clazz clazz)
         {
